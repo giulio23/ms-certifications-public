@@ -35,7 +35,7 @@ const FORBIDDEN = [
   [/\/practice\//i, 'private practice/ path'],
   [/Welcome, Giulio|Hey Giulio/i, 'personal greeting'],
 ];
-// Certs whose portal tour is published (screenshots audited and redacted: <tour>/redact.py -> img-public/).
+// Certs whose portal tour is published as TEXT ONLY (no screenshots, see step 5).
 // For any other cert the tour stays private and every link to it is stripped.
 const TOUR_PUBLIC = new Set(['pl-900']);
 const TOUR = TOUR_PUBLIC.has(CERT);
@@ -45,7 +45,6 @@ function guard() {
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => {
     const p = path.join(d, e.name);
     if (e.isDirectory()) return walk(p);
-    if (TOUR && /\.png$/i.test(e.name) && path.relative(PUB, p).split(path.sep).join('/').startsWith('portal-tour/img/')) return;
     if (!/\.(html|js|css|json|md|txt)$/i.test(e.name)) { problems.push(`${p}: file type not on the allowlist`); return; }
     const s = fs.readFileSync(p, 'utf8');
     for (const [re, why, only] of FORBIDDEN) {
@@ -174,30 +173,33 @@ pages['index.html'] = pages['index.html']
   .replace(/; access is private and gated\./, '.');
 for (const [f, h] of Object.entries(pages)) write(f, h);
 
-// 5. Portal tour (only for TOUR_PUBLIC certs): screenshots come from img-public/ (redacted copies), never img/.
+// 5. Portal tour (only for TOUR_PUBLIC certs), TEXT ONLY. Microsoft's "Use of Microsoft Copyrighted Content"
+//    (microsoft.com/legal/intellectualproperty/copyright/permissions) allows screenshots only unaltered, whole,
+//    without third-party content and not of preview/beta screens, so the annotated lab screenshots stay private.
+//    Each <figure> becomes a one-line "In the portal" note made from its caption.
 let tourNote = 'portal tour private';
 if (TOUR) {
   const T = `${CERTS_ROOT}/${CERT}/study/portal-tour`;
-  const imgs = path.join(T, 'img-public');
-  if (!fs.existsSync(imgs)) throw new Error(`no ${imgs}: run python redact.py in the tour folder first`);
   const priv = `https://ms-certifications\\.pages\\.dev/${CERT}/study/practice-exam-merged/`;
   let t = fs.readFileSync(path.join(T, 'index.html'), 'utf8');
   t = must(t, /\s*<!-- PRIVATE:[\s\S]*?-->/, '', 'tour PRIVATE comment');
   t = t.replace(/\s*<meta name="robots" content="noindex, nofollow">/g, '');
   t = must(t, new RegExp(priv + '(exam|learn)\\.html', 'g'), '../$1.html', 'private practice links');
   t = must(t, /"\.\.\/practice-exam-merged\/learn\.html"/g, '"../learn.html"', 'study guide link');
-  t = must(t, /src="\.\.\/\.\.\/\.\.\/_hub\/lightbox\.js"/, 'src="lightbox.js"', 'lightbox script');
-  t = t.replace(/Total agents 377/g, 'Total agents');   // count redacted in the screenshot too
+  t = must(t, /\s*<script src="\.\.\/\.\.\/\.\.\/_hub\/lightbox\.js"[^>]*><\/script>/, '', 'lightbox script');
+  t = t.replace(/Total agents 377/g, 'Total agents');
+  const figs = (t.match(/<figure>/g) || []).length;
+  t = t.replace(/<figure>[\s\S]*?<figcaption>([\s\S]*?)<\/figcaption><\/figure>/g,
+    '<p class="seen"><span>In the portal</span>$1</p>');
+  if (/<figure|<img/i.test(t)) throw new Error('tour still has a figure/img after the text-only transform');
+  t = must(t, /Screenshots were taken in a lab environment in November 2026; other projects and contact details are blurred\./,
+    'This public edition is text only: follow the steps in your own environment to see each screen. Portal walkthrough done in a lab environment in November 2026.',
+    'screenshot intro');
+  t = must(t, /(figcaption \{[^}]*\})/, '$1\n.seen { font-size: .9rem; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 14px 0 }\n.seen span { display: inline-block; font-weight: 600; color: var(--accent); margin-right: 8px }',
+    'tour css');
   write('portal-tour/index.html', t);
   write('portal-tour/tour.js', fs.readFileSync(path.join(T, 'tour.js'), 'utf8'));
-  write('portal-tour/lightbox.js', fs.readFileSync(`${CERTS_ROOT}/_hub/lightbox.js`, 'utf8'));
-  const n = fs.readdirSync(imgs).filter(f => /\.png$/i.test(f));
-  fs.mkdirSync(path.join(PUB, 'portal-tour/img'), { recursive: true });
-  for (const f of n) fs.copyFileSync(path.join(imgs, f), path.join(PUB, 'portal-tour/img', f));
-  const refs = [...t.matchAll(/(?:href|src)="img\/([^"]+)"/g)].map(m => m[1]);
-  const missing = refs.filter(r => !n.includes(r));
-  if (missing.length) throw new Error(`tour references missing images: ${missing.slice(0, 5).join(', ')}`);
-  tourNote = `portal tour: ${n.length} redacted screenshots`;
+  tourNote = `portal tour: text only, ${figs} screenshots turned into "In the portal" notes`;
 }
 console.log(tourNote);
 
