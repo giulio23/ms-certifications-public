@@ -1,13 +1,11 @@
 /*
- * Clean copy helpers — turn a question object into tidy plain text so pasting
+ * Clean copy helpers: turn a question object into tidy plain text so pasting
  * into notes / Anki / docs keeps its line structure (question, options,
  * correct answer, explanation), instead of the broken layout you get from
  * selecting the rendered buttons + HTML.
- * Private, gated study app — personal use.
  */
 const COPY_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
-// HTML explanation (SkillCertPro) -> readable multi-line text. ML explanations are already plain.
 function explanationToText(html) {
   if (!html) return '';
   if (!/</.test(html)) return String(html).trim();
@@ -36,7 +34,7 @@ function questionToText(q) {
   const expl = explanationToText(q.explanation);
   if (expl) lines.push('Explanation: ' + expl);
   let label;
-  if (q.sourceBank === 'skillcertpro') {
+  if (q.sourceBank === 'bankb') {
     label = 'Tests' + (q.set ? ' · Set ' + q.set + (q.setQuestion ? ' · Q' + q.setQuestion : '') : '');
   } else {
     label = 'Microsoft Learn' + (q.source && q.source.title ? ' · ' + q.source.title : '');

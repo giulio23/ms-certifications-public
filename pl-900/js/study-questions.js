@@ -31,7 +31,7 @@ const STUDY_QUESTIONS = [
     id: 102, skill: 1, section: "1A", bullet: "val-connectors",
     topic: "Connectors at Scale",
     question: "Approximately how many prebuilt connectors does Power Platform offer to integrate with other services?",
-    options: ["About 10", "More than 1,400", "Exactly 50", "None — you must build them all"],
+    options: ["About 10", "More than 1,400", "Exactly 50", "None: you must build them all"],
     correct: 1,
     explanation: "Power Platform provides more than 1,400 prebuilt connectors (Salesforce, Office 365, Dropbox, Google services, and more), used by Power Apps, Power Automate, and logic apps to integrate data and actions seamlessly.",
     source: { title: "Explore Microsoft Power Platform (Training)", url: "https://learn.microsoft.com/training/modules/describe-business-value-microsoft-power-platform-services/2-explore-microsoft-power-platform" }
@@ -108,13 +108,13 @@ const STUDY_QUESTIONS = [
     topic: "Managed Environments",
     question: "What do Managed Environments add to standard Power Platform environments?",
     options: [
-      "Enhanced governance — e.g., limiting how broadly apps are shared, weekly usage insights, data policies, and solution checker",
+      "Enhanced governance, for example limiting how broadly apps are shared, weekly usage insights, data policies, and solution checker",
       "The ability to store more rows only",
       "A new programming language",
       "Nothing different from a default environment"
     ],
     correct: 0,
-    explanation: "Managed Environments add enhanced administrative and governance capabilities — limiting app sharing, weekly usage insights, data policies, pipelines, and solution checker — so admins keep control and compliance as adoption scales.",
+    explanation: "Managed Environments add enhanced administrative and governance capabilities: limiting app sharing, weekly usage insights, data policies, pipelines, and solution checker, so admins keep control and compliance as adoption scales.",
     source: { title: "Describe Power Platform environments (Training)", url: "https://learn.microsoft.com/training/modules/describe-microsoft-power-platform-administration-governance/3-describe-environments" }
   },
   {
@@ -128,7 +128,7 @@ const STUDY_QUESTIONS = [
       "Encryption only applies to Power Pages"
     ],
     correct: 0,
-    explanation: "Power Platform's security model uses Microsoft Entra ID for identity (supporting MFA and Conditional Access) and encrypts data at rest with AES 256-bit and in transit with TLS — helping meet compliance standards like GDPR and HIPAA.",
+    explanation: "Power Platform's security model uses Microsoft Entra ID for identity (supporting MFA and Conditional Access) and encrypts data at rest with AES 256-bit and in transit with TLS, helping meet compliance standards like GDPR and HIPAA.",
     source: { title: "Describe the Power Platform security model (Training)", url: "https://learn.microsoft.com/training/modules/describe-microsoft-power-platform-administration-governance/2-describe-microsoft-power-platform-security-model" }
   },
 
@@ -232,7 +232,7 @@ const STUDY_QUESTIONS = [
       "Power Pages has no way to differentiate access"
     ],
     correct: 0,
-    explanation: "Power Pages security lets you require authentication and assign permissions/roles that govern which pages and Dataverse table data each audience (anonymous or authenticated) can access — exposing only the appropriate content.",
+    explanation: "Power Pages security lets you require authentication and assign permissions/roles that govern which pages and Dataverse table data each audience (anonymous or authenticated) can access: exposing only the appropriate content.",
     source: { title: "Describe Power Pages security concepts (Training)", url: "https://learn.microsoft.com/training/modules/describe-capabilities-microsoft-power-pages/4-describe-power-pages-security-concepts" }
   },
   {

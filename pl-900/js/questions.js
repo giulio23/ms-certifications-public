@@ -14,7 +14,7 @@
 
 const QUESTIONS = [
   // ============================================================
-  // DOMAIN 1: Business value of Microsoft Power Platform (15–20%)
+  // DOMAIN 1: Business value of Microsoft Power Platform (15-20%)
   // ============================================================
   {
     id: 1, skill: 1, section: "1A", bullet: "val-power-apps",
@@ -41,7 +41,7 @@ const QUESTIONS = [
       "Visualize data in dashboards"
     ],
     correct: 1,
-    explanation: "Power Automate lets users create automated workflows between applications and services, automating repetitive processes such as communication, data collection, and approvals — for users of all technical skill levels.",
+    explanation: "Power Automate lets users create automated workflows between applications and services, automating repetitive processes such as communication, data collection, and approvals: for users of all technical skill levels.",
     source: { title: "Explore Microsoft Power Platform (Training)", url: "https://learn.microsoft.com/training/modules/describe-business-value-microsoft-power-platform-services/2-explore-microsoft-power-platform" }
   },
   {
@@ -59,12 +59,12 @@ const QUESTIONS = [
     question: "What is the role of connectors in Power Platform?",
     options: [
       "They store data in tables",
-      "They act as bridges that link apps, data, and services — with 1,400+ prebuilt connectors used by Power Apps and Power Automate",
+      "They act as bridges that link apps, data, and services: with 1,400+ prebuilt connectors used by Power Apps and Power Automate",
       "They are used only to build websites",
       "They replace the need for Dataverse"
     ],
     correct: 1,
-    explanation: "Connectors link apps, data, and devices in the cloud — bridges for information and commands. There are more than 1,400 prebuilt connectors (Salesforce, Office 365, Dropbox, Google, etc.) used by Power Apps, Power Automate flows, and logic apps.",
+    explanation: "Connectors link apps, data, and devices in the cloud: bridges for information and commands. There are more than 1,400 prebuilt connectors (Salesforce, Office 365, Dropbox, Google, etc.) used by Power Apps, Power Automate flows, and logic apps.",
     source: { title: "Describe the value of connectors (Training)", url: "https://learn.microsoft.com/training/modules/describe-business-value-microsoft-power-platform-services/4-describe-value-connectors-integrate-services-data" }
   },
   {
@@ -78,7 +78,7 @@ const QUESTIONS = [
       "It is a desktop automation tool"
     ],
     correct: 1,
-    explanation: "Dataverse is a scalable data service and app platform that lets users securely store and manage data from multiple sources using a common data model — the foundation that enables Power Platform components to work together.",
+    explanation: "Dataverse is a scalable data service and app platform that lets users securely store and manage data from multiple sources using a common data model: the foundation that enables Power Platform components to work together.",
     source: { title: "Describe the value of Microsoft Dataverse (Training)", url: "https://learn.microsoft.com/training/modules/describe-business-value-microsoft-power-platform-services/5-describe-value-microsoft-dataverse-organize-business-data" }
   },
   {
@@ -92,7 +92,7 @@ const QUESTIONS = [
       "A connector for SharePoint"
     ],
     correct: 1,
-    explanation: "Microsoft Copilot Studio is a low-code tool that combines conversational capabilities (custom GPTs, generative AI plugins, and manual topics) to customize Microsoft 365 Copilot and build standalone agents — part of Power Platform's generative AI value.",
+    explanation: "Microsoft Copilot Studio is a low-code tool that combines conversational capabilities (custom GPTs, generative AI plugins, and manual topics) to customize Microsoft 365 Copilot and build standalone agents: part of Power Platform's generative AI value.",
     source: { title: "Describe the value of Copilots and generative AI (Training)", url: "https://learn.microsoft.com/training/modules/describe-business-value-microsoft-power-platform-services/8-describe-value-copilots-generative-ai-features-microsoft-power-platform" }
   },
   {
@@ -115,12 +115,12 @@ const QUESTIONS = [
     question: "How does Power Platform extend Microsoft 365, including Teams?",
     options: [
       "It replaces Microsoft 365 entirely",
-      "It integrates with Microsoft 365 apps and Teams — e.g., embedding apps and automating processes across Teams, Outlook, and SharePoint — to deliver solutions where users already work",
+      "It integrates with Microsoft 365 apps and Teams: e.g., embedding apps and automating processes across Teams, Outlook, and SharePoint, to deliver solutions where users already work",
       "It only works as a standalone product with no Microsoft 365 integration",
       "It can only connect to non-Microsoft services"
     ],
     correct: 1,
-    explanation: "Power Platform business solutions work together with Microsoft 365 apps and services, including Microsoft Teams — for example, building and embedding apps in Teams and automating cross-app processes (Outlook, SharePoint) — so solutions reach users where they already work.",
+    explanation: "Power Platform business solutions work together with Microsoft 365 apps and services, including Microsoft Teams, for example building and embedding apps in Teams and automating cross-app processes (Outlook, SharePoint), so solutions reach users where they already work.",
     source: { title: "Describe how Power Platform services work together (Training)", url: "https://learn.microsoft.com/training/modules/describe-business-value-microsoft-power-platform-services/7-describe-how-power-platform-services-work-together" }
   },
   {
@@ -134,12 +134,12 @@ const QUESTIONS = [
       "Power Pages stores all the relational data"
     ],
     correct: 1,
-    explanation: "Power Platform is an interconnected ecosystem. For onboarding, a Power Apps app lets new hires upload documents and track progress, Power Automate handles notifications and approvals, and Dataverse securely stores the data — with Power BI for insights.",
+    explanation: "Power Platform is an interconnected ecosystem. For onboarding, a Power Apps app lets new hires upload documents and track progress, Power Automate handles notifications and approvals, and Dataverse securely stores the data: with Power BI for insights.",
     source: { title: "Describe how Power Platform services work together (Training)", url: "https://learn.microsoft.com/training/modules/describe-business-value-microsoft-power-platform-services/7-describe-how-power-platform-services-work-together" }
   },
 
   // ============================================================
-  // DOMAIN 2: Manage the Power Platform environment (15–20%)
+  // DOMAIN 2: Manage the Power Platform environment (15-20%)
   // ============================================================
   {
     id: 10, skill: 2, section: "2A", bullet: "dv-vs-traditional",
@@ -147,12 +147,12 @@ const QUESTIONS = [
     question: "Which is an advantage of Microsoft Dataverse over a traditional database?",
     options: [
       "It requires more manual coding to secure",
-      "It provides built-in features out of the box — rich metadata, defined relationships, integrated business logic, and role-based security",
+      "It provides built-in features out of the box: rich metadata, defined relationships, integrated business logic, and role-based security",
       "It cannot store relational data",
       "It only supports a single table"
     ],
     correct: 1,
-    explanation: "While both use tables, Dataverse enhances them with built-in rich metadata, defined relationships, integrated business logic, and out-of-the-box security (role-based, row-level, column-level encryption) — and supports low-code/no-code development, unlike traditional databases that need manual setup and coding.",
+    explanation: "While both use tables, Dataverse enhances them with built-in rich metadata, defined relationships, integrated business logic, and out-of-the-box security (role-based, row-level, column-level encryption), and supports low-code/no-code development, unlike traditional databases that need manual setup and coding.",
     source: { title: "Differences between traditional databases and Dataverse (Training)", url: "https://learn.microsoft.com/training/modules/describe-microsoft-dataverse/2-describe-differences-between-traditional-databases-microsoft-dataverse" }
   },
   {
@@ -175,7 +175,7 @@ const QUESTIONS = [
       "Desktop flows"
     ],
     correct: 0,
-    explanation: "Dataverse offers options for business logic — such as business rules — that enforce validation and automate actions at the data layer (applied across any app using the table), along with related components like keys, forms, views, and dashboards.",
+    explanation: "Dataverse offers options for business logic (such as business rules) that enforce validation and automate actions at the data layer (applied across any app using the table), along with related components like keys, forms, views, and dashboards.",
     source: { title: "Options for business logic in Dataverse (Training)", url: "https://learn.microsoft.com/training/modules/describe-microsoft-dataverse/4-describe-options-business-logic-microsoft-dataverse" }
   },
   {
@@ -189,12 +189,12 @@ const QUESTIONS = [
       "Only developers using code can import data"
     ],
     correct: 1,
-    explanation: "Dataverse provides options for importing and exporting data — for example bringing data in from Excel/CSV and other sources and exporting it — so makers can populate and integrate tables without writing code.",
+    explanation: "Dataverse provides options for importing and exporting data: for example bringing data in from Excel/CSV and other sources and exporting it, so makers can populate and integrate tables without writing code.",
     source: { title: "Options for importing and exporting data (Training)", url: "https://learn.microsoft.com/training/modules/describe-microsoft-dataverse/6-describe-options-importing-exporting-data" }
   },
   {
     id: 14, skill: 2, section: "2B", bullet: "pp-security-model",
-    topic: "Security Model — RBAC",
+    topic: "Security Model: RBAC",
     question: "How does Power Platform control what actions a user can perform and what data they can access?",
     options: [
       "Through role-based access control (RBAC) using security roles at environment, app, and record levels",
@@ -259,12 +259,12 @@ const QUESTIONS = [
       "Accessibility is not a consideration in Power Platform"
     ],
     correct: 1,
-    explanation: "Power Platform supports data privacy and accessibility guidelines — for example geographically bound environments to meet data-residency/compliance needs, governance via the Trust Center/compliance offerings, and accessibility guidance so apps are usable by everyone.",
+    explanation: "Power Platform supports data privacy and accessibility guidelines, for example geographically bound environments to meet data-residency/compliance needs, governance via the Trust Center/compliance offerings, and accessibility guidance so apps are usable by everyone.",
     source: { title: "Data privacy and accessibility guidelines (Training)", url: "https://learn.microsoft.com/training/modules/describe-microsoft-power-platform-administration-governance/5-describe-power-platform-data-privacy-accessibility-guidelines" }
   },
 
   // ============================================================
-  // DOMAIN 3: Power Apps (25–30%)
+  // DOMAIN 3: Power Apps (25-30%)
   // ============================================================
   {
     id: 19, skill: 3, section: "3A", bullet: "canvas-use-cases",
@@ -277,7 +277,7 @@ const QUESTIONS = [
       "An external public website"
     ],
     correct: 0,
-    explanation: "Canvas apps give you a custom, pixel-perfect UI, can connect to many data sources (Dataverse or not), are easily embeddable, and integrate with device features (like the camera) — ideal for task/screen-focused apps such as a field worker app.",
+    explanation: "Canvas apps give you a custom, pixel-perfect UI, can connect to many data sources (Dataverse or not), are easily embeddable, and integrate with device features (like the camera), ideal for task/screen-focused apps such as a field worker app.",
     source: { title: "Describe use cases of canvas apps (Training)", url: "https://learn.microsoft.com/training/modules/identify-basic-microsoft-power-apps-capabilities/3-describe-use-cases-canvas-apps" }
   },
   {
@@ -291,7 +291,7 @@ const QUESTIONS = [
       "They cannot use security roles"
     ],
     correct: 1,
-    explanation: "Model-driven apps can only be built on top of Dataverse. The UI is largely generated from the data model and is responsive/consistent, with data-relationship navigation and security trimming — ideal for back-office, process-focused solutions.",
+    explanation: "Model-driven apps can only be built on top of Dataverse. The UI is largely generated from the data model and is responsive/consistent, with data-relationship navigation and security trimming, ideal for back-office, process-focused solutions.",
     source: { title: "Describe use cases of model-driven apps (Training)", url: "https://learn.microsoft.com/training/modules/identify-basic-microsoft-power-apps-capabilities/4-describe-use-cases-model-driven-apps" }
   },
   {
@@ -305,14 +305,14 @@ const QUESTIONS = [
       "Connectors only, with no data model"
     ],
     correct: 0,
-    explanation: "Model-driven apps surface Dataverse data through components like forms, views, charts, and dashboards, and use the data model's relationships for navigation — letting makers compose apps from tables without custom-coding the UI.",
+    explanation: "Model-driven apps surface Dataverse data through components like forms, views, charts, and dashboards, and use the data model's relationships for navigation, letting makers compose apps from tables without custom-coding the UI.",
     source: { title: "Explore model-driven app features (Training)", url: "https://learn.microsoft.com/training/modules/identify-basic-microsoft-power-apps-capabilities/5-explore-model-driven-app-features" }
   },
   {
     id: 22, skill: 3, section: "3A", bullet: "canvas-use-cases",
     topic: "Choosing Canvas vs Model-driven",
     question: "Your app will NOT use a Dataverse database. Which Power Apps type must you use?",
-    options: ["Model-driven app", "Canvas app", "Either works equally", "Neither — you need Power Pages"],
+    options: ["Model-driven app", "Canvas app", "Either works equally", "Neither: you need Power Pages"],
     correct: 1,
     explanation: "If the app isn't connected to a Dataverse database, you must build a canvas app, because model-driven apps can only be built on top of Dataverse. Many real solutions combine both types.",
     source: { title: "Differences between canvas and model-driven apps (Training)", url: "https://learn.microsoft.com/training/modules/identify-basic-microsoft-power-apps-capabilities/6-describe-differences-between-canvas-apps-model-driven-apps" }
@@ -328,7 +328,7 @@ const QUESTIONS = [
       "It cannot connect to external data"
     ],
     correct: 0,
-    explanation: "Canvas apps connect to data sources by using connectors — Dataverse, SharePoint, SQL, Excel, and 1,400+ others — letting makers read and write business data from within the app.",
+    explanation: "Canvas apps connect to data sources by using connectors (Dataverse, SharePoint, SQL, Excel, and 1,400+ others) letting makers read and write business data from within the app.",
     source: { title: "Build a canvas app: Connect to data sources (Training)", url: "https://learn.microsoft.com/training/modules/build-canvas-app/2-connect-data-sources-use-connectors" }
   },
   {
@@ -342,7 +342,7 @@ const QUESTIONS = [
       "Scheduling cloud flows"
     ],
     correct: 0,
-    explanation: "Controls (labels, text inputs, buttons, galleries, forms, etc.) are the building blocks of a canvas app screen — makers add and configure them to build the UI and user interactions.",
+    explanation: "Controls (labels, text inputs, buttons, galleries, forms, etc.) are the building blocks of a canvas app screen: makers add and configure them to build the UI and user interactions.",
     source: { title: "Build a canvas app: Describe common controls (Training)", url: "https://learn.microsoft.com/training/modules/build-canvas-app/4-describe-common-controls" }
   },
   {
@@ -393,7 +393,7 @@ const QUESTIONS = [
       "A desktop flow recording"
     ],
     correct: 1,
-    explanation: "Model-driven apps are built data-first: you create the app from Dataverse tables, and the app surfaces those tables through forms and views — the UI is driven by the data model rather than designed screen by screen.",
+    explanation: "Model-driven apps are built data-first: you create the app from Dataverse tables, and the app surfaces those tables through forms and views: the UI is driven by the data model rather than designed screen by screen.",
     source: { title: "Build a model-driven app (Training)", url: "https://learn.microsoft.com/training/modules/build-model-driven-app/" }
   },
   {
@@ -421,7 +421,7 @@ const QUESTIONS = [
       "A Power Pages theme"
     ],
     correct: 0,
-    explanation: "A view defines a list of records for a table — which columns appear, plus filtering and sorting. Makers create and modify views, and then share the model-driven app with users via security roles.",
+    explanation: "A view defines a list of records for a table: which columns appear, plus filtering and sorting. Makers create and modify views, and then share the model-driven app with users via security roles.",
     source: { title: "Build a model-driven app (Training)", url: "https://learn.microsoft.com/training/modules/build-model-driven-app/" }
   },
   {
@@ -435,7 +435,7 @@ const QUESTIONS = [
       "Because it requires Power Fx for every control"
     ],
     correct: 0,
-    explanation: "Model-driven apps are data-first: the layout and components are largely generated from the underlying Dataverse tables, relationships, forms, and views — giving a consistent, responsive UI with less manual design than canvas apps.",
+    explanation: "Model-driven apps are data-first: the layout and components are largely generated from the underlying Dataverse tables, relationships, forms, and views, giving a consistent, responsive UI with less manual design than canvas apps.",
     source: { title: "Differences between canvas and model-driven apps (Training)", url: "https://learn.microsoft.com/training/modules/identify-basic-microsoft-power-apps-capabilities/6-describe-differences-between-canvas-apps-model-driven-apps" }
   },
   {
@@ -449,12 +449,12 @@ const QUESTIONS = [
       "They cannot connect to Dataverse"
     ],
     correct: 0,
-    explanation: "Canvas apps offer a custom UI, easy embeddability (e.g., embedded in a model-driven form or Teams), and device integration such as camera and location — strengths for task-focused mobile/field scenarios.",
+    explanation: "Canvas apps offer a custom UI, easy embeddability (e.g., embedded in a model-driven form or Teams), and device integration such as camera and location: strengths for task-focused mobile/field scenarios.",
     source: { title: "Differences between canvas and model-driven apps (Training)", url: "https://learn.microsoft.com/training/modules/identify-basic-microsoft-power-apps-capabilities/6-describe-differences-between-canvas-apps-model-driven-apps" }
   },
 
   // ============================================================
-  // DOMAIN 4: Power Automate (15–20%)
+  // DOMAIN 4: Power Automate (15-20%)
   // ============================================================
   {
     id: 33, skill: 4, section: "4A", bullet: "cloud-vs-desktop",
@@ -462,7 +462,7 @@ const QUESTIONS = [
     question: "Which type of Power Automate flow is best for automating a legacy desktop application that has no API, by simulating clicks and keystrokes?",
     options: ["Cloud flow", "Desktop flow", "Scheduled cloud flow", "Instant cloud flow"],
     correct: 1,
-    explanation: "Desktop flows (robotic process automation) automate tasks on the local machine — including legacy apps without APIs — by simulating UI actions like clicking buttons and entering text. Cloud flows automate across online services.",
+    explanation: "Desktop flows (robotic process automation) automate tasks on the local machine (including legacy apps without APIs) by simulating UI actions like clicking buttons and entering text. Cloud flows automate across online services.",
     source: { title: "Describe use cases for cloud and desktop flows (Training)", url: "https://learn.microsoft.com/training/modules/identify-microsoft-power-automate-components/3-describe-use-cases-cloud-desktop-flows" }
   },
   {
@@ -476,7 +476,7 @@ const QUESTIONS = [
       "It only works for desktop flows"
     ],
     correct: 0,
-    explanation: "Power Automate offers prebuilt cloud flow templates for common scenarios that you can use as a starting point and customize — accelerating flow creation versus building from a blank flow.",
+    explanation: "Power Automate offers prebuilt cloud flow templates for common scenarios that you can use as a starting point and customize: accelerating flow creation versus building from a blank flow.",
     source: { title: "Describe use cases for cloud flow templates (Training)", url: "https://learn.microsoft.com/training/modules/identify-microsoft-power-automate-components/4-describe-use-cases-cloud-flow-templates" }
   },
   {
@@ -513,7 +513,7 @@ const QUESTIONS = [
       "Dataverse views"
     ],
     correct: 0,
-    explanation: "Cloud flows support control logic — branching with conditions (take different paths based on a test) and loops (repeat actions over each item in a collection) — to handle more complex automation.",
+    explanation: "Cloud flows support control logic: branching with conditions (take different paths based on a test) and loops (repeat actions over each item in a collection): to handle more complex automation.",
     source: { title: "Describe loops and branching in cloud flows (Training)", url: "https://learn.microsoft.com/training/modules/identify-microsoft-power-automate-components/6-describe-loops-branching-cloud-flows" }
   },
   {
@@ -527,7 +527,7 @@ const QUESTIONS = [
       "Building a Power BI semantic model"
     ],
     correct: 0,
-    explanation: "Power Automate is commonly used for approvals — routing requests to approvers with notifications in Teams or Outlook — as well as scenarios across SharePoint, Forms, and document automation.",
+    explanation: "Power Automate is commonly used for approvals: routing requests to approvers with notifications in Teams or Outlook, as well as scenarios across SharePoint, Forms, and document automation.",
     source: { title: "Power Automate use cases for approvals (Training)", url: "https://learn.microsoft.com/training/modules/identify-microsoft-power-automate-components/7-describe-power-automate-use-cases-approvals" }
   },
   {
@@ -550,7 +550,7 @@ const QUESTIONS = [
       "To assign security roles"
     ],
     correct: 0,
-    explanation: "Process Mining analyzes an organization's real process data to reveal how processes actually flow, surfacing bottlenecks and opportunities to automate or optimize — helping decide where to apply Power Automate.",
+    explanation: "Process Mining analyzes an organization's real process data to reveal how processes actually flow, surfacing bottlenecks and opportunities to automate or optimize, helping decide where to apply Power Automate.",
     source: { title: "Describe process mining (Training)", url: "https://learn.microsoft.com/training/modules/identify-microsoft-power-automate-components/2-describe-process-mining" }
   },
   {
@@ -564,12 +564,12 @@ const QUESTIONS = [
       "Assign it a sensitivity label"
     ],
     correct: 0,
-    explanation: "When you build a cloud flow you choose an instant, automated, or scheduled trigger, then run and test it and review the run history to confirm it behaves correctly. You can also create/modify flows through conversation (Copilot) and share them.",
+    explanation: "When you build a cloud flow you choose an instant, automated, or scheduled trigger, then run and test it and review the run history to confirm it behaves correctly. You can also share flows with coworkers. Copilot in the cloud flow designer, which let makers build and edit flows by chatting, retired on November 30, 2026 (Microsoft Learn, Important changes coming in Power Platform).",
     source: { title: "Build a Microsoft Power Automate flow (Training)", url: "https://learn.microsoft.com/training/modules/build-microsoft-power-automate-flow/" }
   },
 
   // ============================================================
-  // DOMAIN 5: Power Pages (10–15%)
+  // DOMAIN 5: Power Pages (10-15%)
   // ============================================================
   {
     id: 42, skill: 5, section: "5A", bullet: "pages-use-cases",
@@ -582,7 +582,7 @@ const QUESTIONS = [
       "A Power BI dashboard"
     ],
     correct: 0,
-    explanation: "Power Pages is ideal for secure external-facing websites — like customer self-service portals where external users view and interact with Dataverse business data (submit tickets, track orders). For internal apps, Power Apps is the better fit.",
+    explanation: "Power Pages is ideal for secure external-facing websites, such as customer self-service portals where external users view and interact with Dataverse business data (submit tickets, track orders). For internal apps, Power Apps is the better fit.",
     source: { title: "Describe use cases for Power Pages (Training)", url: "https://learn.microsoft.com/training/modules/describe-capabilities-microsoft-power-pages/2-describe-use-cases-power-pages" }
   },
   {
@@ -596,7 +596,7 @@ const QUESTIONS = [
       "Only through a desktop flow"
     ],
     correct: 0,
-    explanation: "Power Pages sites can be created from prebuilt templates, from a blank starting point, or by using Copilot to generate a site from a natural-language description — then customized in the design studio.",
+    explanation: "Power Pages sites can be created from prebuilt templates, from a blank starting point, or by using Copilot to generate a site from a natural-language description, then customized in the design studio.",
     source: { title: "Describe methods for creating sites (Training)", url: "https://learn.microsoft.com/training/modules/describe-capabilities-microsoft-power-pages/3-describe-methods-create-sites" }
   },
   {
@@ -610,7 +610,7 @@ const QUESTIONS = [
       "It has no security model"
     ],
     correct: 0,
-    explanation: "Power Pages includes a security model — authentication for external users plus permissions/roles that control access to pages and to the underlying Dataverse tables — so you expose only the right data to the right audience.",
+    explanation: "Power Pages includes a security model: authentication for external users plus permissions/roles that control access to pages and to the underlying Dataverse tables, so you expose only the right data to the right audience.",
     source: { title: "Describe Power Pages security concepts (Training)", url: "https://learn.microsoft.com/training/modules/describe-capabilities-microsoft-power-pages/4-describe-power-pages-security-concepts" }
   },
   {
@@ -624,7 +624,7 @@ const QUESTIONS = [
       "Copilot cannot be used with Power Pages"
     ],
     correct: 0,
-    explanation: "Power Pages Copilot lets makers describe the site they want in natural language; Copilot helps generate pages, content, and supporting Dataverse structures — streamlining site creation before refining in the design studio.",
+    explanation: "Power Pages Copilot lets makers describe the site they want in natural language; Copilot helps generate pages, content, and supporting Dataverse structures: streamlining site creation before refining in the design studio.",
     source: { title: "Create a Microsoft Power Pages site (Training)", url: "https://learn.microsoft.com/training/modules/create-microsoft-power-pages-site/" }
   },
   {
@@ -638,7 +638,7 @@ const QUESTIONS = [
       "The Exchange admin center"
     ],
     correct: 0,
-    explanation: "Makers build sites in the Power Pages design studio, which organizes work into workspaces — for example Pages, Styling, Data, and Set up — to add pages, style the site, connect Dataverse data, and configure security/behavior.",
+    explanation: "Makers build sites in the Power Pages design studio, which organizes work into workspaces (for example Pages, Styling, Data, and Set up) to add pages, style the site, connect Dataverse data, and configure security/behavior.",
     source: { title: "Create a Microsoft Power Pages site (Training)", url: "https://learn.microsoft.com/training/modules/create-microsoft-power-pages-site/" }
   },
   {
@@ -649,7 +649,7 @@ const QUESTIONS = [
       "Add and configure pages and components, and modify the site's theme (colors, fonts, styling)",
       "Only change the database schema",
       "Only schedule cloud flows",
-      "Nothing — sites cannot be customized"
+      "Nothing: sites cannot be customized"
     ],
     correct: 0,
     explanation: "Makers create and modify pages, add and configure components (text, forms, lists, etc.), and modify the site theme (colors, fonts, and styling) to tailor the look and content of the Power Pages site.",

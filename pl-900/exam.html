@@ -24,9 +24,10 @@
           <span class="text-sm">Home</span>
         </a>
         <a href="learn.html" class="text-sm text-gray-500 hover:text-gray-800 transition">Learn</a>
+        <a href="../videos/" class="text-sm text-gray-500 hover:text-gray-800 transition">Videos</a>
         <a href="study.html" class="text-sm text-blue-500 hover:text-blue-600 transition">Study</a>
       </div>
-      <div id="timer" class="text-sm font-mono text-gray-600 bg-gray-100 px-3 py-1 rounded-lg">100:00</div>
+      <div id="timer" class="text-sm font-mono text-gray-600 bg-gray-100 px-3 py-1 rounded-lg">45:00</div>
       <div id="nav-progress" class="text-sm text-gray-500">
         <span id="nav-current">1</span>/<span id="nav-total">53</span>
       </div>
@@ -39,49 +40,91 @@
       <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
     </div>
     <h1 class="text-3xl font-bold mb-4">PL-900 Practice Exam</h1>
-    <p class="text-gray-600 mb-2">Microsoft Power Platform Fundamentals</p>
+    <p class="text-gray-600 mb-2">Power Platform Fundamentals</p>
     <div class="flex justify-center gap-6 text-sm text-gray-500 mb-8">
-      <span id="meta-count">— Questions</span>
+      <span id="meta-count">Questions</span>
       <span>&bull;</span>
-      <span>100 Minutes</span>
+      <span>45 Minutes</span>
       <span>&bull;</span>
       <span>Pass: 700/1000</span>
     </div>
 
     <div class="bg-white rounded-2xl p-6 border border-gray-100 text-left mb-8 max-w-lg mx-auto">
       <h3 class="font-semibold mb-3">Exam Settings</h3>
-      <p class="text-xs text-gray-400 mb-4">262 practice questions, original &amp; based on Microsoft Learn.</p>
-      <!-- single source in the public build; kept hidden so the engine reads 'all' -->
+      <p class="text-xs text-gray-400 mb-4">510 practice questions, original and written from Microsoft Learn.</p>
       <select id="opt-source" class="hidden"><option value="all" selected>all</option></select>
       <select id="opt-set" class="hidden"><option value="all" selected>all</option></select>
       <label class="block text-sm font-medium text-gray-700 mb-1">Exam area <span class="text-gray-400 font-normal">(domain or study-guide sub-skill)</span></label>
       <select id="opt-area" class="w-full mb-4 text-sm border border-gray-300 rounded-lg px-3 py-2 focus:ring-blue-500 focus:border-blue-500">
         <option value="all">All areas</option>
-        <optgroup label="D1 — Business value of Power Platform (15–20%)">
-          <option value="1">▸ All of D1</option>
-          <option value="1.1">1.1 — Business value of Power Platform services</option>
-          <option value="1.2">1.2 — Business value of extending solutions</option>
+        <optgroup label="D1: Describe the business value of Microsoft Power Platform (5-10%)">
+          <option value="1">All of D1</option>
+          <option value="1.1">1.1 Describe the business value of Microsoft Power Platform services</option>
+          <option value="1.1.1">&nbsp;&nbsp;1.1.1 Describe the value of Microsoft Power Apps to build applications</option>
+          <option value="1.1.2">&nbsp;&nbsp;1.1.2 Describe the value of Microsoft Power Automate to automate processes</option>
+          <option value="1.1.3">&nbsp;&nbsp;1.1.3 Describe the value of Microsoft Dataverse to organize business data</option>
+          <option value="1.1.4">&nbsp;&nbsp;1.1.4 Describe the value of connectors to integrate services and data for apps and flows</option>
+          <option value="1.1.5">&nbsp;&nbsp;1.1.5 Describe the value of Microsoft Power Pages to build websites</option>
+          <option value="1.1.6">&nbsp;&nbsp;1.1.6 Describe the value of generative AI features in Microsoft Power Platform</option>
+          <option value="1.1.7">&nbsp;&nbsp;1.1.7 Describe the value of Copilot Studio to create agents</option>
         </optgroup>
-        <optgroup label="D2 — Manage the Power Platform environment (15–20%)">
-          <option value="2">▸ All of D2</option>
-          <option value="2.1">2.1 — Microsoft Dataverse</option>
-          <option value="2.2">2.2 — Administration &amp; governance</option>
+        <optgroup label="D2: Manage the Microsoft Power Platform environment (20-25%)">
+          <option value="2">All of D2</option>
+          <option value="2.1">2.1 Describe Microsoft Dataverse</option>
+          <option value="2.1.1">&nbsp;&nbsp;2.1.1 Describe differences between traditional databases and Dataverse</option>
+          <option value="2.1.2">&nbsp;&nbsp;2.1.2 Describe tables, columns, and relationships</option>
+          <option value="2.1.3">&nbsp;&nbsp;2.1.3 Describe table forms and views</option>
+          <option value="2.1.4">&nbsp;&nbsp;2.1.4 Describe the options for business logic in Dataverse, including Power Fx</option>
+          <option value="2.1.5">&nbsp;&nbsp;2.1.5 Describe how to use AI to create and edit tables, columns, and relationships</option>
+          <option value="2.2">2.2 Describe Microsoft Power Platform administration and governance</option>
+          <option value="2.2.1">&nbsp;&nbsp;2.2.1 Describe environments</option>
+          <option value="2.2.2">&nbsp;&nbsp;2.2.2 Describe the Microsoft Power Platform security model</option>
+          <option value="2.2.3">&nbsp;&nbsp;2.2.3 Describe how Microsoft Power Platform supports data privacy and accessibility guidelines</option>
+          <option value="2.2.4">&nbsp;&nbsp;2.2.4 Describe the monitoring and analytics capabilities of the Microsoft Power Platform</option>
+          <option value="2.2.5">&nbsp;&nbsp;2.2.5 Describe application lifecycle management (ALM) with Microsoft Power Platform pipelines</option>
         </optgroup>
-        <optgroup label="D3 — Power Apps (25–30%)">
-          <option value="3">▸ All of D3</option>
-          <option value="3.1">3.1 — Identify Power Apps capabilities</option>
-          <option value="3.2">3.2 — Build a canvas app</option>
-          <option value="3.3">3.3 — Build a model-driven app</option>
+        <optgroup label="D3: Demonstrate the capabilities of Power Apps (20-25%)">
+          <option value="3">All of D3</option>
+          <option value="3.1">3.1 Describe Power Apps capabilities and use cases</option>
+          <option value="3.1.1">&nbsp;&nbsp;3.1.1 Describe use cases for and capabilities of canvas apps</option>
+          <option value="3.1.2">&nbsp;&nbsp;3.1.2 Describe use cases for and capabilities of model-driven apps</option>
+          <option value="3.1.3">&nbsp;&nbsp;3.1.3 Describe use cases for and capabilities of Plan designer</option>
+          <option value="3.1.4">&nbsp;&nbsp;3.1.4 Describe use cases for and capabilities of code apps</option>
+          <option value="3.2">3.2 Describe how to build basic apps by using Power Apps</option>
+          <option value="3.2.1">&nbsp;&nbsp;3.2.1 Describe how to use AI to create a canvas app</option>
+          <option value="3.2.2">&nbsp;&nbsp;3.2.2 Describe how to use AI to create a model-driven app</option>
+          <option value="3.2.3">&nbsp;&nbsp;3.2.3 Describe creating AI-powered apps by using the vibe experience</option>
         </optgroup>
-        <optgroup label="D4 — Power Automate (15–20%)">
-          <option value="4">▸ All of D4</option>
-          <option value="4.1">4.1 — Identify Power Automate components</option>
-          <option value="4.2">4.2 — Build a flow</option>
+        <optgroup label="D4: Demonstrate the capabilities of Power Automate (20-25%)">
+          <option value="4">All of D4</option>
+          <option value="4.1">4.1 Describe Power Automate use cases and capabilities</option>
+          <option value="4.1.1">&nbsp;&nbsp;4.1.1 Describe use cases for cloud and desktop flows</option>
+          <option value="4.1.2">&nbsp;&nbsp;4.1.2 Describe Power Automate use cases for approvals, Microsoft Teams, Outlook, SharePoint, Forms, and document automation</option>
+          <option value="4.2">4.2 Describe how to build basic flows by using Power Automate</option>
+          <option value="4.2.1">&nbsp;&nbsp;4.2.1 Describe connector triggers and actions for cloud flows</option>
+          <option value="4.2.2">&nbsp;&nbsp;4.2.2 Describe how to use AI to create and modify cloud flows</option>
+          <option value="4.2.3">&nbsp;&nbsp;4.2.3 Describe how to use AI to create and modify desktop flows</option>
         </optgroup>
-        <optgroup label="D5 — Power Pages (10–15%)">
-          <option value="5">▸ All of D5</option>
-          <option value="5.1">5.1 — Describe Power Pages capabilities</option>
-          <option value="5.2">5.2 — Create a Power Pages site</option>
+        <optgroup label="D5: Describe features and capabilities of agents in Microsoft Copilot Studio (20-25%)">
+          <option value="5">All of D5</option>
+          <option value="5.1">5.1 Describe how to build agents in Copilot Studio</option>
+          <option value="5.1.1">&nbsp;&nbsp;5.1.1 Describe use cases for agents</option>
+          <option value="5.1.2">&nbsp;&nbsp;5.1.2 Describe how to build agent conversation paths by using topics</option>
+          <option value="5.1.3">&nbsp;&nbsp;5.1.3 Describe how to use knowledge sources in agents</option>
+          <option value="5.1.4">&nbsp;&nbsp;5.1.4 Describe how tools, including MCP servers and agent flows, are used in agents</option>
+          <option value="5.1.5">&nbsp;&nbsp;5.1.5 Describe how to publish agents by using channels</option>
+          <option value="5.2">5.2 Describe how to manage agents in Copilot Studio</option>
+          <option value="5.2.1">&nbsp;&nbsp;5.2.1 Describe use cases and capabilities for Microsoft Agent 365</option>
+          <option value="5.2.2">&nbsp;&nbsp;5.2.2 Describe how to monitor Copilot Studio agent usage and adoption</option>
+          <option value="5.2.3">&nbsp;&nbsp;5.2.3 Describe agent evaluations</option>
+        </optgroup>
+        <optgroup label="Off the outline">
+          <option value="0">All off-outline questions</option>
+          <option value="power-pages">&nbsp;&nbsp;Power Pages beyond its business value (site security, design studio, pages, components, themes)</option>
+          <option value="app-build-details">&nbsp;&nbsp;Hands-on app building details from the old outline (canvas controls and formulas, containers, sharing steps)</option>
+          <option value="power-bi">&nbsp;&nbsp;Power BI (removed from PL-900 in June 2025)</option>
+          <option value="ai-builder">&nbsp;&nbsp;AI Builder prebuilt and custom models (removed from PL-900 in June 2025)</option>
+          <option value="other">&nbsp;&nbsp;Other topics (Process Mining, Microsoft 365 and Teams extensibility, licensing, legacy names)</option>
         </optgroup>
       </select>
       <label class="block text-sm font-medium text-gray-700 mb-1">Number of questions</label>
@@ -93,7 +136,7 @@
       </select>
       <label class="flex items-center gap-3 mb-3 cursor-pointer">
         <input type="checkbox" id="opt-timer" checked class="w-4 h-4 text-blue-500 rounded border-gray-300 focus:ring-blue-500">
-        <span class="text-sm text-gray-700">Enable 100-minute timer</span>
+        <span class="text-sm text-gray-700">Enable 45-minute timer</span>
       </label>
       <label class="flex items-center gap-3 mb-3 cursor-pointer">
         <input type="checkbox" id="opt-shuffle" checked class="w-4 h-4 text-blue-500 rounded border-gray-300 focus:ring-blue-500">
@@ -107,6 +150,18 @@
         <input type="checkbox" id="opt-hidelow" class="w-4 h-4 text-blue-500 rounded border-gray-300 focus:ring-blue-500">
         <span class="text-sm text-gray-700">Hide low-confidence / possibly off-blueprint questions</span>
       </label>
+      <label class="flex items-center gap-3 mt-3 cursor-pointer">
+        <input type="checkbox" id="opt-hideoff" checked class="w-4 h-4 text-blue-500 rounded border-gray-300 focus:ring-blue-500">
+        <span class="text-sm text-gray-700">Skip off-outline questions (Power Pages build, Power BI, AI Builder and other topics removed in 2025-2026)</span>
+      </label>
+      <label class="flex items-center gap-3 mt-3 cursor-pointer">
+        <input type="checkbox" id="opt-hidedup" checked class="w-4 h-4 text-blue-500 rounded border-gray-300 focus:ring-blue-500">
+        <span class="text-sm text-gray-700">Skip questions repeated from an earlier set</span>
+      </label>
+      <label class="hidden">
+        <input type="checkbox" id="opt-hideretired" checked class="w-4 h-4 text-blue-500 rounded border-gray-300 focus:ring-blue-500">
+        <span class="text-sm text-gray-700">Skip retired questions</span>
+      </label>
     </div>
     <p id="pool-note" class="text-xs text-gray-400 mb-6 max-w-lg mx-auto"></p>
 
@@ -117,6 +172,9 @@
 
   <!-- EXAM AREA -->
   <div id="exam-area" class="hidden max-w-3xl mx-auto px-4 py-8">
+    <div class="mb-3">
+      <button onclick="backToStart()" class="text-xs text-gray-500 hover:text-blue-600 border border-gray-200 hover:border-blue-300 rounded-lg px-3 py-1 transition">&larr; Back to start</button>
+    </div>
     <div class="mb-6">
       <div class="h-1.5 bg-gray-200 rounded-full overflow-hidden">
         <div id="progress-bar" class="h-full bg-blue-500 rounded-full transition-all duration-300" style="width: 0%"></div>
@@ -206,13 +264,14 @@
 
   <script src="js/questions.combined.js"></script>
   <script src="js/copy-util.js"></script>
+  <script src="js/insights.js"></script>
+  <script src="js/qtypes.js"></script>
   <script src="js/app.js"></script>
   <script>
     if (typeof QUESTIONS !== 'undefined') {
       document.getElementById('meta-count').textContent = QUESTIONS.length + ' Questions';
       document.getElementById('nav-total').textContent = QUESTIONS.length;
     }
-    // Copy is enabled — this is a private, gated study app for personal use.
   </script>
 </body>
 </html>

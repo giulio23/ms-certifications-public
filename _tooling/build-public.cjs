@@ -1,55 +1,171 @@
-/* Build a PUBLIC cert app from its private merged app.
- * PUBLIC = Microsoft-Learn-only: strips ALL skillcertpro content. Publishable.
- * Usage: node build-public.cjs <cert>       e.g.  node build-public.cjs ab-730
- * Handles the JS bank + shared engines + study.html/learn.html. exam.html and index.html
- * are hand-maintained per cert in the public repo (public branding, no Tests source).
+/* Build a PUBLIC cert app from its private merged app (gs-learning/certs/<cert>/study/practice-exam-merged).
+ * PUBLIC = Microsoft-Learn-only (sourceBank 'microsoft-learn'). Every other bank is dropped.
+ * Usage: node _tooling/build-public.cjs <cert>        e.g. node _tooling/build-public.cjs pl-900
+ *
+ * 2026-12-06 rewrite: all four pages (index, exam, study, learn) are now GENERATED from the private app
+ * with public transforms, instead of exam.html/index.html being hand-maintained (they had drifted to an
+ * old outline). Files are copied from an ALLOWLIST only, data files are filtered, and a LEAK GUARD scans
+ * the finished folder and deletes nothing but fails the build (exit 1) if any private marker remains.
+ * Run the guard alone: node _tooling/build-public.cjs <cert> --check
  */
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const CERT = (process.argv[2] || 'ab-731').toLowerCase();
-// D:/Projects/ms-certifications was absorbed into gs-learning on 2026-08-31 and the merged
-// apps moved again to certs/<cert>/study/. This path was still the old one, so the public
-// build could not run at all. Fixed 2026-09-26. Override with CERTS_ROOT if the tree moves.
+const CERT = (process.argv[2] || '').toLowerCase();
+const CHECK_ONLY = process.argv.includes('--check');
+if (!/^[a-z]{2}-\d{3}$/.test(CERT)) { console.error('Usage: node build-public.cjs <cert> [--check]'); process.exit(1); }
 const CERTS_ROOT = process.env.CERTS_ROOT || 'D:/Projects/gs-learning/certs';
 const PRIV = `${CERTS_ROOT}/${CERT}/study/practice-exam-merged`;
-const PUBROOT = 'D:/Projects/ms-certifications-public';
-const PUB = path.join(PUBROOT, CERT);
-
-if (!fs.existsSync(PRIV)) { console.error('No private merged app at', PRIV); process.exit(1); }
-fs.mkdirSync(path.join(PUB, 'js'), { recursive: true });
-fs.mkdirSync(path.join(PUB, 'css'), { recursive: true });
-
-// 1. questions.combined.js = COMBINED_QUESTIONS filtered to microsoft-learn only
-const ctx = {}; vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(PRIV, 'js/questions.combined.js'), 'utf8') + '\nthis.Q=COMBINED_QUESTIONS;', ctx);
-const pub = ctx.Q.filter(q => q.sourceBank === 'microsoft-learn');
-if (pub.some(q => q.sourceBank === 'skillcertpro')) throw new Error('SKILLCERTPRO LEAK');
+const PUB = path.join(__dirname, '..', CERT);
 const CU = CERT.toUpperCase();
-const header = `/*\n * ${CU} PUBLIC bank — Microsoft-Learn-derived, original & publishable. No third-party content.\n */\n`;
-fs.writeFileSync(path.join(PUB, 'js/questions.combined.js'), header + 'const COMBINED_QUESTIONS = ' + JSON.stringify(pub) + ';\n');
 
-// 2. copy shared engines + ML study assets; strip personal Medium links from JS headers
-const stripMedium = (s) => s.split('\n').filter(l => !/medium\.com\/@giulio_91720/.test(l)).join('\n');
-for (const f of ['app.js', 'study-app.js', 'learn-app.js', 'copy-util.js', 'mastery.js', 'study-guide.js', 'questions.js', 'study-questions.js']) {
-  fs.writeFileSync(path.join(PUB, 'js', f), stripMedium(fs.readFileSync(path.join(PRIV, 'js', f), 'utf8')));
+// ---------------------------------------------------------------- leak guard
+// Any of these in the public cert folder fails the build.
+const FORBIDDEN = [
+  [/skill\s*cert\s*pro/i, 'purchased bank name'],
+  [/certi\s*ace/i, 'CertiAce bank name'],
+  [/\bscp[-:]\d*/i, 'purchased-bank question id'],
+  [/PURCHASED|COPYRIGHTED material/, 'purchased-bank notice'],
+  [/third-party licensed|private Tests bank|Tests questions/i, 'private-bank copy'],
+  [/PRIVATE:|private, gated|private and gated|Cloudflare Access/i, 'private-hub notice'],
+  [/noindex/i, 'private noindex'],
+  [/cloudflareaccess\.com|ms-certifications\.pages\.dev/i, 'private hub URL'],
+  [/outlook\.dk|@outlook\.|@gmail\./i, 'personal email'],
+  [/\/practice\//i, 'private practice/ path'],
+  [/portal-tour/i, 'portal tour link (not public yet)', /\.html$/],
+];
+function guard() {
+  const problems = [];
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => {
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) return walk(p);
+    if (!/\.(html|js|css|json|md|txt)$/i.test(e.name)) { problems.push(`${p}: file type not on the allowlist`); return; }
+    const s = fs.readFileSync(p, 'utf8');
+    for (const [re, why, only] of FORBIDDEN) {
+      if (only && !only.test(e.name)) continue;
+      const m = s.match(re);
+      if (m) problems.push(`${path.relative(PUB, p)}: ${why}: "${s.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, ' ')}"`);
+    }
+  });
+  walk(PUB);
+  // data-level checks
+  const ctx = {}; vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(PUB, 'js/questions.combined.js'), 'utf8') + '\nthis.Q=COMBINED_QUESTIONS;', ctx);
+  const bad = ctx.Q.filter(q => q.sourceBank !== 'microsoft-learn');
+  if (bad.length) problems.push(`questions.combined.js: ${bad.length} questions not from microsoft-learn`);
+  const ids = new Set(ctx.Q.map(q => q.id));
+  if (fs.existsSync(path.join(PUB, 'js/insights.js'))) {
+    vm.runInContext(fs.readFileSync(path.join(PUB, 'js/insights.js'), 'utf8') + '\nthis.I=INSIGHTS;', ctx);
+    for (const [id, x] of Object.entries(ctx.I.q)) {
+      if (!ids.has(id)) problems.push(`insights.js: entry for unknown question ${id}`);
+      for (const s of x.sameAs || []) if (!ids.has(s)) problems.push(`insights.js: ${id} sameAs ${s} not public`);
+    }
+    for (const [gid, g] of Object.entries(ctx.I.groups)) for (const i of g.ids) if (!ids.has(i)) problems.push(`insights.js: group ${gid} lists ${i}`);
+  }
+  return { problems, count: ctx.Q.length };
 }
-fs.copyFileSync(path.join(PRIV, 'css/styles.css'), path.join(PUB, 'css/styles.css'));
+function report(r) {
+  if (r.problems.length) {
+    console.error(`LEAK GUARD FAILED for ${CU} (${r.problems.length}):`);
+    r.problems.slice(0, 60).forEach(p => console.error('  - ' + p));
+    process.exit(1);
+  }
+  console.log(`leak guard OK for ${CU}: ${r.count} questions, all microsoft-learn, no private markers`);
+}
+if (CHECK_ONLY) { report(guard()); process.exit(0); }
 
-// 3. copy study.html + learn.html, then apply public transforms (idempotent across all public HTML):
-//    remove the private noindex, and point hub-home at the project-pages parent ("/" -> "../").
-for (const f of ['study.html', 'learn.html']) {
-  fs.copyFileSync(path.join(PRIV, f), path.join(PUB, f));
+// ---------------------------------------------------------------- build
+if (!fs.existsSync(PRIV)) { console.error('No private merged app at', PRIV); process.exit(1); }
+const read = f => fs.readFileSync(path.join(PRIV, f), 'utf8');
+const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(PUB, f)), { recursive: true }); fs.writeFileSync(path.join(PUB, f), s); };
+// Start clean so nothing stale (or removed from the allowlist) survives.
+// Empties the folder rather than removing it (Windows refuses to remove a folder a shell is sitting in).
+fs.mkdirSync(PUB, { recursive: true });
+for (const e of fs.readdirSync(PUB)) fs.rmSync(path.join(PUB, e), { recursive: true, force: true });
+
+// A required replacement: fails loudly if the private page changed shape, instead of silently leaking.
+function must(s, re, to, what) {
+  if (!re.test(s)) throw new Error(`transform did not match (${what}); check the private page`);
+  return s.replace(re, to);
 }
-function publicizeHtml(file) {
-  let h = fs.readFileSync(file, 'utf8');
+
+// 1. Data: questions filtered to microsoft-learn.
+const ctx = {}; vm.createContext(ctx);
+vm.runInContext(read('js/questions.combined.js') + '\nthis.Q=COMBINED_QUESTIONS;', ctx);
+const pub = ctx.Q.filter(q => q.sourceBank === 'microsoft-learn');
+const ids = new Set(pub.map(q => q.id));
+write('js/questions.combined.js',
+  `/*\n * ${CU} PUBLIC bank: original questions written from Microsoft Learn. No third-party content.\n */\n` +
+  'const COMBINED_QUESTIONS = ' + JSON.stringify(pub) + ';\nconst COMBINED_CASES = {};\nconst COMBINED_FOCUS = {};\n');
+
+// 2. Insights (question patterns + exam tips), filtered to public questions. Groups with no public
+//    question are dropped; "sameAs" links to non-public questions are removed.
+let insightsNote = 'no insights';
+if (fs.existsSync(path.join(PRIV, 'js/insights.js'))) {
+  vm.runInContext(read('js/insights.js') + '\nthis.I=INSIGHTS;', ctx);
+  const I = ctx.I, out = { groups: {}, q: {} };
+  for (const [gid, g] of Object.entries(I.groups)) {
+    const keep = g.ids.filter(i => ids.has(i));
+    if (keep.length) out.groups[gid] = Object.assign({}, g, { ids: keep });
+  }
+  for (const [id, x] of Object.entries(I.q)) {
+    if (!ids.has(id) || !out.groups[x.g]) continue;
+    const y = Object.assign({}, x);
+    if (y.sameAs) { y.sameAs = y.sameAs.filter(i => ids.has(i)); if (!y.sameAs.length) delete y.sameAs; }
+    out.q[id] = y;
+  }
+  for (const k of Object.keys(I)) if (!['groups', 'q'].includes(k)) out[k] = I[k];
+  write('js/insights.js', `/* ${CU} question patterns + exam tips (public build: original questions only). */\nconst INSIGHTS = ${JSON.stringify(out)};\n`);
+  insightsNote = `${Object.keys(out.groups).length}/${Object.keys(I.groups).length} pattern groups, ${Object.keys(out.q).length} question notes`;
+}
+
+// 3. Engines + original study assets (allowlist). Comment lines naming private banks are dropped and
+//    private-bank code paths are renamed (they never run: the public bank has no such questions).
+const JS = ['app.js', 'study-app.js', 'learn-app.js', 'copy-util.js', 'qtypes.js', 'mastery.js', 'study-guide.js', 'questions.js', 'study-questions.js'];
+function publicJs(s, f) {
+  s = s.split('\n').filter(l => !/medium\.com\/@giulio_91720/.test(l))
+    .filter(l => !(/^\s*(\/\/|\*|\/\*)/.test(l) && /skillcertpro|certiace|purchased|private|gated/i.test(l))).join('\n');
+  if (f === 'study-app.js') s = s.replace(/\s*\{ key: 'skillcertpro'[^}]*\},/, '').replace(/\s*\{ key: 'certiace'[^}]*\},/, '');
+  return s.replace(/'scp:'/g, "'x-b:'").replace(/SkillCertPro/g, 'Tests').replace(/skillcertpro/g, 'bankb')
+    .replace(/CertiAce/g, 'Ext').replace(/certiace/g, 'bankc');
+}
+for (const f of JS) if (fs.existsSync(path.join(PRIV, 'js', f))) write('js/' + f, publicJs(read('js/' + f), f));
+write('css/styles.css', read('css/styles.css'));
+
+// 4. Pages, generated from the private ones.
+function publicHtml(h) {
+  h = must(h, /\s*<!-- PRIVATE:[\s\S]*?-->/, '', 'PRIVATE comment');
   h = h.replace(/\s*<meta name="robots" content="noindex, nofollow">/g, '');
-  h = h.replace(/(<a id="hub-home" href=)"\/"/g, '$1"../"');
-  fs.writeFileSync(file, h);
+  h = h.replace(/(<a id="hub-home" href=)"\/"/g, '$1"../"').replace(/href="\/"/g, 'href="../"');
+  h = h.replace(/href="videos\.html"/g, 'href="../videos/"');
+  h = h.replace(/\s*<a href="\.\.\/portal-tour\/"[^>]*>[^<]*<\/a>/g, '').replace(/\s*<script src="\.\.\/portal-tour\/tour\.js"><\/script>/g, '');
+  h = h.replace(/\s*\/\/ Copy is enabled:[^\n]*/g, '');
+  return h;
 }
-for (const f of fs.readdirSync(PUB)) { if (f.endsWith('.html')) publicizeHtml(path.join(PUB, f)); }
+const pages = {};
+for (const f of ['index.html', 'exam.html', 'study.html', 'learn.html']) pages[f] = publicHtml(read(f));
 
-console.log(`${CU} PUBLIC bank:`, pub.length, 'questions (', pub.filter(q => q.generated).length, 'generated,', pub.filter(q => !q.generated).length, 'hand-authored )');
-console.log('skillcertpro in public bank:', pub.filter(q => q.sourceBank === 'skillcertpro').length);
-console.log('wrote', PUB, '(exam.html + index.html are hand-maintained — verify they exist)');
+// exam.html: one source in public, so the source and set pickers become hidden fixed selects.
+pages['exam.html'] = must(pages['exam.html'],
+  /<label[^>]*>Question source<\/label>[\s\S]*?<select id="opt-set"[\s\S]*?<\/select>/,
+  `<p class="text-xs text-gray-400 mb-4">${pub.length} practice questions, original and written from Microsoft Learn.</p>\n` +
+  '      <select id="opt-source" class="hidden"><option value="all" selected>all</option></select>\n' +
+  '      <select id="opt-set" class="hidden"><option value="all" selected>all</option></select>', 'exam source/set pickers');
+pages['exam.html'] = pages['exam.html'].replace(/Skip [^<]*\(retired\)/, 'Skip retired questions');
+
+// index.html: public wording (no private bank, free, open).
+pages['index.html'] = pages['index.html']
+  .replace(/Combines original Microsoft-Learn-based questions with a large private Tests bank, tagged/,
+    'Original, scenario-based questions written from Microsoft Learn and tagged')
+  .replace(/: filter by source, domain, or sub-skill\./, ': filter by domain or sub-skill.')
+  .replace(/Microsoft-Learn questions are original; Tests questions are tagged to the ([^<]*)/,
+    'Every question is original, written from Microsoft Learn and tagged to the $1')
+  .replace(/Personal study tool\. The Microsoft-Learn-based questions are original work/, 'Free study tool. All questions are original work')
+  .replace(/ Test questions are third-party licensed material included for private study only: never redistributed\./, '')
+  .replace(/; access is private and gated\./, '.');
+for (const [f, h] of Object.entries(pages)) write(f, h);
+
+console.log(`${CU} public build: ${pub.length} questions (of ${ctx.Q.length} private), ${insightsNote}`);
+report(guard());
+console.log('Next: review the pages, update the cert card in ../index.html (question count), commit and push.');

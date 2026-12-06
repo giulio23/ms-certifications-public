@@ -1,8 +1,10 @@
-/* Learn / Mastery page — renders MASTERY guides + a per-bullet skills index. Generic across certs. */
+/* Learn / Mastery page: renders MASTERY guides + a per-bullet skills index. Generic across certs. */
 const DCOLOR = {
   1: { dot: 'bg-blue-500', chip: 'bg-blue-100 text-blue-700' },
   2: { dot: 'bg-emerald-500', chip: 'bg-emerald-100 text-emerald-700' },
   3: { dot: 'bg-amber-500', chip: 'bg-amber-100 text-amber-700' },
+  4: { dot: 'bg-violet-500', chip: 'bg-violet-100 text-violet-700' },
+  5: { dot: 'bg-rose-500', chip: 'bg-rose-100 text-rose-700' },
 };
 
 // Question counts per study-guide bullet (sub-skill), from the combined bank.
@@ -92,6 +94,17 @@ function renderIndex() {
   window.scrollTo({ top: 0 });
 }
 
+// Links a guide to the portal-tour sections for its bullets (tour.js sets PORTAL_TOUR; absent = no block).
+function tourBlock(id) {
+  const t = (window.PORTAL_TOUR || []).filter(b => b.code.startsWith(id + '.'));
+  if (!t.length) return '';
+  return `<div class="mt-8 bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+      <h3 class="font-semibold text-gray-800 mb-1">See it in the portal</h3>
+      <p class="text-sm text-gray-500 mb-3">Screenshot walkthroughs from a lab environment, one per bullet.</p>
+      <ul class="space-y-1">${t.map(b => `<li><a class="text-sm text-blue-600 hover:underline" href="../portal-tour/#b${b.code.replace(/\./g, '-')}"><span class="font-mono text-gray-400 mr-2">${b.code}</span>${b.name}</a></li>`).join('')}</ul>
+    </div>`;
+}
+
 function renderGuide(id) {
   const g = MASTERY.find(x => x.id === id);
   if (!g) return renderIndex();
@@ -124,11 +137,11 @@ function renderGuide(id) {
 
   pane.innerHTML = header +
     `<p class="lead text-gray-600 leading-relaxed mb-6">${g.intro}</p>` +
-    `<div class="guide">${g.html}</div>` +
+    `<div class="guide">${g.html}</div>` + tourBlock(g.id) +
     `<div class="mt-8 bg-gradient-to-br from-blue-500 to-sky-600 rounded-2xl p-6 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
        <div>
          <h3 class="font-semibold mb-1">Ready to test yourself?</h3>
-         <p class="text-sm text-white/80">${n} questions are tagged to bullet ${g.id} — jump into filtered practice.</p>
+         <p class="text-sm text-white/80">${n} questions are tagged to ${g.id}. Jump into filtered practice.</p>
        </div>
        <a href="exam.html?area=${g.id}" class="bg-white text-blue-600 text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-blue-50 transition whitespace-nowrap">Practice ${n} →</a>
      </div>`;
@@ -143,11 +156,11 @@ function buildMobileSelect() {
   sel.innerHTML = '<option value="index">All skills &amp; questions</option>';
   MASTERY_DOMAINS.forEach(d => {
     const og = document.createElement('optgroup');
-    og.label = `D${d.n} — ${d.title} (${d.weight})`;
+    og.label = `D${d.n}: ${d.title} (${d.weight})`;
     MASTERY.filter(g => g.domain === d.n).forEach(g => {
       const o = document.createElement('option');
       o.value = g.id;
-      o.textContent = `${g.id} — ${g.title} (${countFor(g.id)})${g.ready ? '' : ' · soon'}`;
+      o.textContent = `${g.id}: ${g.title} (${countFor(g.id)})${g.ready ? '' : ' · soon'}`;
       og.appendChild(o);
     });
     sel.appendChild(og);

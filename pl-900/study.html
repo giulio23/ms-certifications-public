@@ -25,6 +25,7 @@
       <span class="text-sm font-medium text-gray-700">Study Mode</span>
       <div class="flex items-center gap-4">
         <a href="learn.html" class="text-sm text-gray-500 hover:text-gray-800 transition">Learn</a>
+        <a href="../videos/" class="text-sm text-gray-500 hover:text-gray-800 transition">Videos</a>
         <a href="exam.html" class="text-sm text-blue-500 hover:text-blue-600 transition">Full Exam</a>
       </div>
     </div>
@@ -34,7 +35,7 @@
   <div id="select-screen" class="max-w-4xl mx-auto px-4 py-8">
     <div class="text-center mb-8">
       <h1 class="text-2xl font-bold mb-2">Study by Topic</h1>
-      <p class="text-gray-500 text-sm">Select one or more topics to practice. Questions map to the official PL-900 study guide.</p>
+      <p class="text-gray-500 text-sm">Select one or more topics to practice. Questions map to the official PL-900 study guide (July 2026 outline).</p>
     </div>
 
     <!-- Study guide accordion -->
@@ -63,8 +64,11 @@
 
   <!-- PRACTICE SCREEN -->
   <div id="practice-screen" class="hidden max-w-3xl mx-auto px-4 py-8">
-    <!-- Breadcrumb -->
-    <div id="study-breadcrumb" class="text-xs text-gray-400 mb-4"></div>
+    <!-- Back + breadcrumb -->
+    <div class="flex items-start gap-3 mb-4">
+      <button onclick="backToStart()" class="flex-shrink-0 text-xs text-gray-500 hover:text-blue-600 border border-gray-200 hover:border-blue-300 rounded-lg px-3 py-1 transition">&larr; Back to start</button>
+      <div id="study-breadcrumb" class="text-xs text-gray-400 pt-1"></div>
+    </div>
 
     <!-- Progress -->
     <div class="flex items-center justify-between mb-4">
@@ -94,11 +98,19 @@
     </div>
 
     <!-- Nav -->
-    <div class="flex justify-between">
-      <button id="btn-skip" onclick="skipStudyQuestion()" class="text-gray-500 hover:text-gray-700 text-sm font-medium px-4 py-2 rounded-lg border border-gray-200 hover:border-gray-300 transition">
-        Skip
-      </button>
+    <div class="flex justify-between flex-wrap gap-2">
       <div class="flex gap-2">
+        <button id="btn-study-prev" onclick="prevStudyQuestion()" class="text-gray-500 hover:text-gray-700 text-sm font-medium px-4 py-2 rounded-lg border border-gray-200 hover:border-gray-300 transition disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+          Previous
+        </button>
+        <button id="btn-skip" onclick="skipStudyQuestion()" class="text-gray-500 hover:text-gray-700 text-sm font-medium px-4 py-2 rounded-lg border border-gray-200 hover:border-gray-300 transition">
+          Skip
+        </button>
+      </div>
+      <div class="flex gap-2">
+        <button id="btn-reveal" onclick="revealStudyAnswer()" title="Show the correct answer without scoring this question" class="text-blue-600 hover:text-blue-700 text-sm font-medium px-4 py-2 rounded-lg border border-blue-200 hover:border-blue-300 hover:bg-blue-50 transition">
+          Show answer
+        </button>
         <button id="btn-check" onclick="checkStudyAnswer()" class="bg-violet-500 hover:bg-violet-600 text-white text-sm font-medium px-6 py-2 rounded-lg transition hidden disabled:opacity-40 disabled:cursor-not-allowed" disabled>
           Check answer
         </button>
@@ -141,9 +153,10 @@
   <script src="js/study-questions.js"></script>
   <script src="js/questions.combined.js"></script>
   <script src="js/copy-util.js"></script>
+  <script src="js/insights.js"></script>
+  <script src="js/qtypes.js"></script>
   <script src="js/study-app.js"></script>
   <script>
-    // Copy is enabled — this is a private, gated study app for personal use.
   </script>
 </body>
 </html>
