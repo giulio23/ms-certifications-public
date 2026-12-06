@@ -33,13 +33,19 @@ const FORBIDDEN = [
   [/cloudflareaccess\.com|ms-certifications\.pages\.dev/i, 'private hub URL'],
   [/outlook\.dk|@outlook\.|@gmail\./i, 'personal email'],
   [/\/practice\//i, 'private practice/ path'],
-  [/portal-tour/i, 'portal tour link (not public yet)', /\.html$/],
+  [/Welcome, Giulio|Hey Giulio/i, 'personal greeting'],
 ];
+// Certs whose portal tour is published (screenshots audited and redacted: <tour>/redact.py -> img-public/).
+// For any other cert the tour stays private and every link to it is stripped.
+const TOUR_PUBLIC = new Set(['pl-900']);
+const TOUR = TOUR_PUBLIC.has(CERT);
+if (!TOUR) FORBIDDEN.push([/portal-tour/i, 'portal tour link (not public for this cert)', /\.html$/]);
 function guard() {
   const problems = [];
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => {
     const p = path.join(d, e.name);
     if (e.isDirectory()) return walk(p);
+    if (TOUR && /\.png$/i.test(e.name) && path.relative(PUB, p).split(path.sep).join('/').startsWith('portal-tour/img/')) return;
     if (!/\.(html|js|css|json|md|txt)$/i.test(e.name)) { problems.push(`${p}: file type not on the allowlist`); return; }
     const s = fs.readFileSync(p, 'utf8');
     for (const [re, why, only] of FORBIDDEN) {
@@ -127,6 +133,7 @@ function publicJs(s, f) {
   s = s.split('\n').filter(l => !/medium\.com\/@giulio_91720/.test(l))
     .filter(l => !(/^\s*(\/\/|\*|\/\*)/.test(l) && /skillcertpro|certiace|purchased|private|gated/i.test(l))).join('\n');
   if (f === 'study-app.js') s = s.replace(/\s*\{ key: 'skillcertpro'[^}]*\},/, '').replace(/\s*\{ key: 'certiace'[^}]*\},/, '');
+  if (f === 'learn-app.js') s = s.replace(/href="\.\.\/portal-tour\//g, 'href="portal-tour/');
   return s.replace(/'scp:'/g, "'x-b:'").replace(/SkillCertPro/g, 'Tests').replace(/skillcertpro/g, 'bankb')
     .replace(/CertiAce/g, 'Ext').replace(/certiace/g, 'bankc');
 }
@@ -139,7 +146,8 @@ function publicHtml(h) {
   h = h.replace(/\s*<meta name="robots" content="noindex, nofollow">/g, '');
   h = h.replace(/(<a id="hub-home" href=)"\/"/g, '$1"../"').replace(/href="\/"/g, 'href="../"');
   h = h.replace(/href="videos\.html"/g, 'href="../videos/"');
-  h = h.replace(/\s*<a href="\.\.\/portal-tour\/"[^>]*>[^<]*<\/a>/g, '').replace(/\s*<script src="\.\.\/portal-tour\/tour\.js"><\/script>/g, '');
+  h = TOUR ? h.replace(/"\.\.\/portal-tour\//g, '"portal-tour/')
+    : h.replace(/\s*<a href="\.\.\/portal-tour\/"[^>]*>[^<]*<\/a>/g, '').replace(/\s*<script src="\.\.\/portal-tour\/tour\.js"><\/script>/g, '');
   h = h.replace(/\s*\/\/ Copy is enabled:[^\n]*/g, '');
   return h;
 }
@@ -165,6 +173,33 @@ pages['index.html'] = pages['index.html']
   .replace(/ Test questions are third-party licensed material included for private study only: never redistributed\./, '')
   .replace(/; access is private and gated\./, '.');
 for (const [f, h] of Object.entries(pages)) write(f, h);
+
+// 5. Portal tour (only for TOUR_PUBLIC certs): screenshots come from img-public/ (redacted copies), never img/.
+let tourNote = 'portal tour private';
+if (TOUR) {
+  const T = `${CERTS_ROOT}/${CERT}/study/portal-tour`;
+  const imgs = path.join(T, 'img-public');
+  if (!fs.existsSync(imgs)) throw new Error(`no ${imgs}: run python redact.py in the tour folder first`);
+  const priv = `https://ms-certifications\\.pages\\.dev/${CERT}/study/practice-exam-merged/`;
+  let t = fs.readFileSync(path.join(T, 'index.html'), 'utf8');
+  t = must(t, /\s*<!-- PRIVATE:[\s\S]*?-->/, '', 'tour PRIVATE comment');
+  t = t.replace(/\s*<meta name="robots" content="noindex, nofollow">/g, '');
+  t = must(t, new RegExp(priv + '(exam|learn)\\.html', 'g'), '../$1.html', 'private practice links');
+  t = must(t, /"\.\.\/practice-exam-merged\/learn\.html"/g, '"../learn.html"', 'study guide link');
+  t = must(t, /src="\.\.\/\.\.\/\.\.\/_hub\/lightbox\.js"/, 'src="lightbox.js"', 'lightbox script');
+  t = t.replace(/Total agents 377/g, 'Total agents');   // count redacted in the screenshot too
+  write('portal-tour/index.html', t);
+  write('portal-tour/tour.js', fs.readFileSync(path.join(T, 'tour.js'), 'utf8'));
+  write('portal-tour/lightbox.js', fs.readFileSync(`${CERTS_ROOT}/_hub/lightbox.js`, 'utf8'));
+  const n = fs.readdirSync(imgs).filter(f => /\.png$/i.test(f));
+  fs.mkdirSync(path.join(PUB, 'portal-tour/img'), { recursive: true });
+  for (const f of n) fs.copyFileSync(path.join(imgs, f), path.join(PUB, 'portal-tour/img', f));
+  const refs = [...t.matchAll(/(?:href|src)="img\/([^"]+)"/g)].map(m => m[1]);
+  const missing = refs.filter(r => !n.includes(r));
+  if (missing.length) throw new Error(`tour references missing images: ${missing.slice(0, 5).join(', ')}`);
+  tourNote = `portal tour: ${n.length} redacted screenshots`;
+}
+console.log(tourNote);
 
 console.log(`${CU} public build: ${pub.length} questions (of ${ctx.Q.length} private), ${insightsNote}`);
 report(guard());

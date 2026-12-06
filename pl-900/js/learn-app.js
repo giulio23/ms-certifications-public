@@ -101,7 +101,7 @@ function tourBlock(id) {
   return `<div class="mt-8 bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
       <h3 class="font-semibold text-gray-800 mb-1">See it in the portal</h3>
       <p class="text-sm text-gray-500 mb-3">Screenshot walkthroughs from a lab environment, one per bullet.</p>
-      <ul class="space-y-1">${t.map(b => `<li><a class="text-sm text-blue-600 hover:underline" href="../portal-tour/#b${b.code.replace(/\./g, '-')}"><span class="font-mono text-gray-400 mr-2">${b.code}</span>${b.name}</a></li>`).join('')}</ul>
+      <ul class="space-y-1">${t.map(b => `<li><a class="text-sm text-blue-600 hover:underline" href="portal-tour/#b${b.code.replace(/\./g, '-')}"><span class="font-mono text-gray-400 mr-2">${b.code}</span>${b.name}</a></li>`).join('')}</ul>
     </div>`;
 }
 
