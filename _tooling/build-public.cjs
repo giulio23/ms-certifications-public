@@ -142,6 +142,8 @@ write('css/styles.css', read('css/styles.css'));
 // 4. Pages, generated from the private ones.
 function publicHtml(h) {
   h = must(h, /\s*<!-- PRIVATE:[\s\S]*?-->/, '', 'PRIVATE comment');
+  // Private hub links row (Udemy, cram plan, tour...) written by _hub/_tooling/build-landing.js.
+  h = h.replace(/\s*<!-- HUB-LINKS:START -->[\s\S]*?<!-- HUB-LINKS:END -->/g, '');
   h = h.replace(/\s*<meta name="robots" content="noindex, nofollow">/g, '');
   h = h.replace(/(<a id="hub-home" href=)"\/"/g, '$1"../"').replace(/href="\/"/g, 'href="../"');
   h = h.replace(/href="videos\.html"/g, 'href="../videos/"');
